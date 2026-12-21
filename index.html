@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/jpeg" href="./assets/aistudio/ICON_VYBITE_222c6f79.jpeg" />
+    <link rel="icon" type="image/jpeg" href="./images/logo-vybite.jpeg" />
     <title>VYBITE — Find Your Next Craving!</title>
     <meta
       name="description"
@@ -22,9 +22,569 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#FFF9E8] text-[#252525] antialiased selection:bg-[#FFD43B] selection:text-[#252525]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <!-- A. NAVBAR -->
+    <header id="navbar" class="navbar">
+      <div class="container navbar-inner">
+        <!-- Brand logo -->
+        <a href="#home" class="logo-link" aria-label="VYBITE Home">
+          <span class="logo">
+            <span class="logo-icon logo-icon--dark">
+              <img src="./images/logo-vybite.jpeg" alt="Vybite logo" class="logo-img logo-img--dark" />
+            </span>
+            <span class="logo-text logo-text--dark">VYBITE</span>
+          </span>
+        </a>
+
+        <!-- Desktop navigation -->
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a href="#home" class="nav-link" data-i18n="nav.links.0">Home</a>
+          <a href="#explore" class="nav-link" data-i18n="nav.links.1">Explore</a>
+          <a href="#features" class="nav-link" data-i18n="nav.links.2">Features</a>
+          <a href="#how-it-works" class="nav-link" data-i18n="nav.links.3">How It Works</a>
+          <a href="#about" class="nav-link" data-i18n="nav.links.4">About Us</a>
+        </nav>
+
+        <!-- Actions: Language Toggle + CTA + Mobile Menu -->
+        <div class="nav-actions">
+          <div class="lang-toggle" role="group" aria-label="Switch language" id="lang-toggle">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+          </div>
+
+          <button type="button" class="btn-cta-nav" data-open-get-started data-i18n="nav.cta">
+            Get Started
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg id="icon-menu" class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <svg id="icon-close" class="icon-md hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile drawer -->
+      <div id="mobile-drawer" class="mobile-drawer hidden">
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link" data-i18n="nav.links.0">Home</a>
+          <a href="#explore" class="mobile-nav-link" data-i18n="nav.links.1">Explore</a>
+          <a href="#features" class="mobile-nav-link" data-i18n="nav.links.2">Features</a>
+          <a href="#how-it-works" class="mobile-nav-link" data-i18n="nav.links.3">How It Works</a>
+          <a href="#about" class="mobile-nav-link" data-i18n="nav.links.4">About Us</a>
+          <button type="button" class="btn-cta-mobile" data-open-get-started data-i18n="nav.cta">
+            Get Started
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- B. HERO SECTION -->
+      <section id="home" class="hero">
+        <div class="hero-glow hero-glow--yellow" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--orange" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <!-- Left Copy -->
+          <div class="hero-copy">
+            <div class="hero-tagline">
+              <svg class="sparkle-sm text-orange" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16 1C17.2 9.5 22.5 14.8 31 16C22.5 17.2 17.2 22.5 16 31C14.8 22.5 9.5 17.2 1 16C9.5 14.8 14.8 9.5 16 1Z" />
+              </svg>
+              <span data-i18n="hero.tagline">Find Your Next Craving!</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero.titleBefore">Your Next Favorite</span>
+              <span class="highlight-wrap">
+                <span data-i18n="hero.titleHighlight">Bite</span>
+                <svg class="squiggle" viewBox="0 0 240 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 10.5C38 2.5 78 14.5 118 8C158 1.5 198 13.5 237 6.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span data-i18n="hero.titleAfter">Is Just One Click Away!</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Stop scrolling endlessly just to decide what to eat. Discover exciting food spots, explore hidden gems, and find your next craving with Vybite!
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#explore" class="btn-primary vy-shadow-pop-sm">
+                <span data-i18n="hero.primaryCta">Explore Vybite</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a href="#features" class="btn-secondary">
+                <span data-i18n="hero.secondaryCta">Discover More</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <polyline points="19 12 12 19 5 12" />
+                </svg>
+              </a>
+            </div>
+
+            <p class="hero-meta" data-i18n="hero.metaLine">
+              Hidden gems · Budget-friendly picks · Honest reviews · Community deals
+            </p>
+          </div>
+
+          <!-- Right Interactive Phone Mockup -->
+          <div class="hero-mockup-col">
+            <div class="phone-stage">
+              <div class="phone-blob" aria-hidden="true"></div>
+              <div class="phone-orange-blur" aria-hidden="true"></div>
+
+              <!-- Sparkle doodles -->
+              <svg class="phone-sparkle phone-sparkle--1 animate-vy-float-slow" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16 1C17.2 9.5 22.5 14.8 31 16C22.5 17.2 17.2 22.5 16 31C14.8 22.5 9.5 17.2 1 16C9.5 14.8 14.8 9.5 16 1Z" />
+              </svg>
+              <svg class="phone-sparkle phone-sparkle--2 animate-vy-float" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16 1C17.2 9.5 22.5 14.8 31 16C22.5 17.2 17.2 22.5 16 31C14.8 22.5 9.5 17.2 1 16C9.5 14.8 14.8 9.5 16 1Z" />
+              </svg>
+              <svg class="phone-sparkle phone-sparkle--3" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16 1C17.2 9.5 22.5 14.8 31 16C22.5 17.2 17.2 22.5 16 31C14.8 22.5 9.5 17.2 1 16C9.5 14.8 14.8 9.5 16 1Z" />
+              </svg>
+
+              <!-- Floating sticker 1 -->
+              <div class="sticker sticker--smash animate-vy-float" style="--vy-rot: -7deg">
+                <div class="sticker-img-box">
+                  <img src="./images/burger.jpg" alt="Double smash burger sticker" class="img-cover" />
+                </div>
+                <span class="sticker-label" data-i18n="phone.stickerSmash">Smash Picks</span>
+              </div>
+
+              <!-- Floating sticker 2 -->
+              <div class="sticker sticker--cafe animate-vy-float-slow" style="--vy-rot: 8deg">
+                <div class="sticker-img-box">
+                  <img src="./images/coffee.jpg" alt="Iced caramel latte sticker" class="img-cover" />
+                </div>
+                <span class="sticker-label" data-i18n="phone.stickerCafe">Cafe Vibes</span>
+              </div>
+
+              <!-- Floating sticker 3 -->
+              <div class="sticker sticker--deals animate-vy-float" style="--vy-rot: -5deg">
+                <div class="sticker-deal-img">
+                  <img src="./images/croffle.jpg" alt="Mango honey croffle dessert" class="img-cover" />
+                </div>
+                <div class="sticker-deal-text">
+                  <p class="sticker-deal-title" data-i18n="phone.stickerDealsTitle">Sweet Deals</p>
+                  <p class="sticker-deal-sub" data-i18n="phone.stickerDealsSub">Up to 20% off</p>
+                </div>
+              </div>
+
+              <!-- Smartphone Frame -->
+              <div class="phone-frame">
+                <div class="phone-notch-wrap">
+                  <div class="phone-notch"></div>
+                </div>
+
+                <div class="phone-screen">
+                  <!-- App header -->
+                  <div class="phone-header">
+                    <div>
+                      <p class="phone-brand">vybite</p>
+                      <p class="phone-location">
+                        <svg class="icon-xs text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                          <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span data-i18n="phone.nearby">Nearby picks</span>
+                      </p>
+                    </div>
+                    <div class="phone-saved-badge" aria-label="Saved spots count">
+                      <svg class="icon-bookmark" viewBox="0 0 24 24" fill="#FFD43B" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                      </svg>
+                      <span id="saved-count">1</span>
+                    </div>
+                  </div>
+
+                  <!-- Search prompt -->
+                  <a href="#features" class="phone-search">
+                    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="#252525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <span class="truncate" data-i18n="phone.searchPlaceholder">Find burgers, ramen, cafes...</span>
+                  </a>
+
+                  <!-- Tabs (rendered by script.js) -->
+                  <div id="phone-tabs" class="phone-tabs no-scrollbar" role="tablist" aria-label="Filter cravings in phone preview"></div>
+
+                  <!-- Featured spot card (rendered by script.js) -->
+                  <div id="phone-featured" class="phone-featured"></div>
+
+                  <!-- Secondary spots (rendered by script.js) -->
+                  <div id="phone-secondary" class="phone-secondary"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE TICKER -->
+      <div class="ticker-band" aria-hidden="true">
+        <div id="ticker-track" class="ticker-track animate-vy-marquee"></div>
+      </div>
+
+      <!-- C. PROBLEM SECTION -->
+      <section id="problem" class="section container vy-reveal">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="kicker kicker--orange" data-i18n="problem.kicker">The everyday hunger struggle</p>
+            <h2 class="section-title" data-i18n="problem.headline">Still Don't Know What to Eat?</h2>
+          </div>
+          <p class="section-side-note" data-i18n="problem.sideNote">
+            Finding something genuinely tasty shouldn't feel like a full-time research project every lunch break.
+          </p>
+        </div>
+
+        <div id="problem-grid" class="problem-grid"></div>
+      </section>
+
+      <!-- D. SOLUTION SECTION -->
+      <section id="explore" class="solution-band vy-reveal">
+        <div class="container section-inner">
+          <div class="solution-head">
+            <div class="solution-title-col">
+              <p class="kicker kicker--orange" data-i18n="solution.kicker">Introducing Vybite</p>
+              <h2 class="section-title">
+                <span data-i18n="solution.titleBefore">Meet Vybite.</span>
+                <span class="highlight-wrap">
+                  <span data-i18n="solution.titleHighlight">Your Culinary</span>
+                  <svg class="squiggle squiggle--lower" viewBox="0 0 240 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 10.5C38 2.5 78 14.5 118 8C158 1.5 198 13.5 237 6.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span data-i18n="solution.titleAfter">Discovery Buddy!</span>
+              </h2>
+            </div>
+            <div class="solution-desc-col">
+              <p class="solution-desc" data-i18n="solution.description">
+                Vybite makes discovering food easier, more exciting, and more personalized. Everything you need to explore your next culinary adventure, all in one place.
+              </p>
+            </div>
+          </div>
+
+          <div id="solution-pillars" class="pillars-grid"></div>
+
+          <div class="solution-actions">
+            <button type="button" class="btn-primary-sm vy-shadow-pop-sm" data-open-get-started>
+              <span data-i18n="solution.ctaPrimary">Try Vybite Now</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+            <a href="#features" class="link-underlined">
+              <span data-i18n="solution.ctaSecondary">See All Features</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. FEATURES SECTION (ASYMMETRIC BENTO GRID) -->
+      <section id="features" class="section container vy-reveal">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="kicker kicker--orange" data-i18n="features.kicker">Built for curious eaters</p>
+            <h2 class="section-title" data-i18n="features.headline">Everything You Need, One Delicious Platform.</h2>
+          </div>
+          <p class="section-side-note" data-i18n="features.sideNote">
+            Six simple tools designed to help you spend less time deciding and more time enjoying great food.
+          </p>
+        </div>
+
+        <div id="features-grid" class="features-grid"></div>
+      </section>
+
+      <!-- F. HOW IT WORKS SECTION -->
+      <section id="how-it-works" class="how-band vy-reveal">
+        <div class="container section-inner">
+          <div class="how-head">
+            <p class="kicker kicker--muted" data-i18n="howItWorks.kicker">Simple as three bites</p>
+            <h2 class="section-title" data-i18n="howItWorks.headline">Discover. Choose. Enjoy!</h2>
+            <p class="how-subtitle" data-i18n="howItWorks.subtitle">
+              No complicated checklists or endless scrolling. Pick a craving and head out.
+            </p>
+          </div>
+
+          <div id="how-grid" class="how-grid"></div>
+        </div>
+      </section>
+
+      <!-- G. WHY VYBITE SECTION -->
+      <section id="about" class="section container vy-reveal">
+        <div class="why-grid">
+          <div class="why-media-col">
+            <div class="why-photo-card">
+              <img
+                id="why-img"
+                src="./images/friends.jpg"
+                alt="Young friends smiling and sharing burgers, fries, and iced lattes at a sunlit cafe"
+                class="img-cover"
+                loading="lazy"
+              />
+              <div class="why-photo-overlay">
+                <p class="why-photo-title" data-i18n="why.imageCaptionTitle">
+                  Good food hits different when it's easy to find.
+                </p>
+                <p class="why-photo-sub" data-i18n="why.imageCaptionSub">
+                  Built for curious eaters, friend hangouts, and spontaneous cravings.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-content-col">
+            <p class="kicker kicker--orange" data-i18n="why.kicker">Why Vybite?</p>
+            <h2 class="section-title" data-i18n="why.headline">More Than Just Finding Food.</h2>
+
+            <ul id="why-list" class="why-list"></ul>
+
+            <div class="why-action">
+              <button type="button" class="btn-dark" data-open-get-started>
+                <span data-i18n="why.cta">Start Your Food Hunt</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- H. CALL TO ACTION SECTION -->
+      <section class="cta-band vy-reveal">
+        <div class="cta-float cta-float--left animate-vy-float-slow" style="--vy-rot: -8deg" aria-hidden="true">
+          <img src="./images/burger.jpg" alt="Double smash burger" class="cta-float-img" loading="lazy" />
+        </div>
+        <div class="cta-float cta-float--right animate-vy-float" style="--vy-rot: 7deg" aria-hidden="true">
+          <img src="./images/ramen.jpg" alt="Spicy golden ramen bowl" class="cta-float-img" loading="lazy" />
+        </div>
+
+        <svg class="cta-sparkle cta-sparkle--white" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 1C17.2 9.5 22.5 14.8 31 16C22.5 17.2 17.2 22.5 16 31C14.8 22.5 9.5 17.2 1 16C9.5 14.8 14.8 9.5 16 1Z" />
+        </svg>
+        <svg class="cta-sparkle cta-sparkle--orange" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 1C17.2 9.5 22.5 14.8 31 16C22.5 17.2 17.2 22.5 16 31C14.8 22.5 9.5 17.2 1 16C9.5 14.8 14.8 9.5 16 1Z" />
+        </svg>
+
+        <div class="cta-inner">
+          <p class="kicker kicker--dark" data-i18n="cta.kicker">Find Your Next Craving!</p>
+          <h2 class="cta-title" data-i18n="cta.headline">Ready to Find Your Next Craving?</h2>
+          <p class="cta-subtitle" data-i18n="cta.subtitle">
+            Your next delicious discovery is waiting. Let's explore it together!
+          </p>
+
+          <div class="cta-buttons">
+            <button type="button" class="btn-cta-dark" data-open-get-started>
+              <span data-i18n="cta.primaryBtn">Get Started with Vybite</span>
+              <svg class="icon-sm text-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+            <a href="https://vybite.click/" target="_blank" rel="noopener noreferrer" class="btn-cta-white vy-shadow-pop-sm">
+              <span data-i18n="cta.secondaryBtn">Visit vybite.click</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- I. FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="#home" aria-label="VYBITE Home">
+              <span class="logo">
+                <span class="logo-icon logo-icon--light">
+                  <img src="./images/logo-vybite.jpeg" alt="Vybite logo" class="logo-img logo-img--light" />
+                </span>
+                <span class="logo-text logo-text--light">VYBITE</span>
+              </span>
+            </a>
+            <p class="footer-tagline" data-i18n="footer.tagline">Find Your Next Craving!</p>
+            <p class="footer-desc" data-i18n="footer.description">
+              Digital culinary discovery helping you uncover exciting food spots, hidden gems, and budget-friendly bites.
+            </p>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-heading" data-i18n="footer.exploreHeading">Explore</h3>
+            <ul class="footer-links">
+              <li><a href="#home" data-i18n="nav.links.0">Home</a></li>
+              <li><a href="#explore" data-i18n="nav.links.1">Explore</a></li>
+              <li><a href="#features" data-i18n="nav.links.2">Features</a></li>
+              <li><a href="#how-it-works" data-i18n="nav.links.3">How It Works</a></li>
+              <li><a href="#about" data-i18n="nav.links.4">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-connect-col">
+            <h3 class="footer-heading" data-i18n="footer.connectHeading">Connect</h3>
+            <ul class="footer-contact">
+              <li>
+                <a href="mailto:example@vybite.click">
+                  <svg class="icon-sm text-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <span data-i18n="footer.email">example@vybite.click</span>
+                </a>
+              </li>
+              <li>
+                <span class="footer-location">
+                  <svg class="icon-sm text-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span data-i18n="footer.location">Universitas Dian Nuswantoro</span>
+                </span>
+              </li>
+            </ul>
+
+            <div class="footer-socials">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Vybite on Instagram" class="social-circle">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a href="mailto:example@vybite.click" aria-label="Email Vybite" class="social-circle">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </a>
+              <a href="https://vybite.click/" target="_blank" rel="noopener noreferrer" aria-label="Open Vybite web prototype" class="social-circle">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p data-i18n="footer.copyright">© 2026 Vybite. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- GET STARTED MODAL -->
+    <div id="get-started-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="get-started-title">
+      <div class="modal-card modal-card--cream" data-modal-content>
+        <button type="button" class="modal-close-btn" id="get-started-close" aria-label="Close modal">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
+        <div id="get-started-form-view">
+          <h3 id="get-started-title" class="modal-title" data-i18n="getStartedModal.title">Get Started with Vybite</h3>
+          <p class="modal-subtitle" data-i18n="getStartedModal.subtitle">
+            Tell us what you love eating and join early explorers discovering fresh local food spots.
+          </p>
+
+          <form id="get-started-form" class="modal-form" novalidate>
+            <div class="form-group">
+              <label for="vy-name" class="form-label" data-i18n="getStartedModal.nameLabel">First name</label>
+              <input id="vy-name" type="text" class="form-input" placeholder="e.g. Alex" />
+            </div>
+
+            <div class="form-group">
+              <label for="vy-email" class="form-label" data-i18n="getStartedModal.emailLabel">Email address</label>
+              <input id="vy-email" type="email" class="form-input" placeholder="you@example.com" />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label" data-i18n="getStartedModal.vibeLabel">Pick your go-to cravings</span>
+              <div id="vibe-chips" class="vibe-chips"></div>
+            </div>
+
+            <p id="form-error" class="form-error hidden" role="alert"></p>
+
+            <button type="submit" class="btn-modal-submit" data-i18n="getStartedModal.submitBtn">
+              Start Exploring
+            </button>
+
+            <a href="https://vybite.click/" target="_blank" rel="noopener noreferrer" class="modal-proto-link">
+              <span data-i18n="getStartedModal.visitPrototype">Visit vybite.click prototype</span>
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </form>
+        </div>
+
+        <div id="get-started-success-view" class="modal-success hidden">
+          <div class="success-icon">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <h3 id="success-heading" class="modal-title-center"></h3>
+          <p id="success-message" class="modal-subtitle"></p>
+          <div class="success-actions">
+            <a href="https://vybite.click/" target="_blank" rel="noopener noreferrer" class="btn-primary-sm vy-shadow-pop-sm w-full">
+              <span data-i18n="getStartedModal.openPrototypeBtn">Open Vybite Prototype</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+            <button type="button" id="success-back-btn" class="btn-modal-back" data-i18n="getStartedModal.backBtn">
+              Back to landing page
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPOT DETAIL MODAL -->
+    <div id="spot-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="spot-detail-title">
+      <div class="modal-card modal-card--spot" data-modal-content>
+        <div id="spot-modal-body"></div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
   </body>
 </html>

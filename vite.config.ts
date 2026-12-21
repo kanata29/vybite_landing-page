@@ -1,51 +1,39 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
-  return {
-    base: './',
-    plugins: [
-      react(),
-      tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
+// Keeps AI Studio local preview & production build working cleanly
+// with pure static HTML / CSS / JS files at the project root.
+export default defineConfig({
+  base: './',
+  plugins: [
+    {
+      name: 'copy-static-site-files',
+      apply: 'build',
+      closeBundle(error?: Error) {
+        if (error) return;
+        const distDir = path.resolve(__dirname, 'dist');
+        if (!fs.existsSync(distDir)) return;
+
+        // Copy static files so dist/ works identically to root on GitHub Pages
+        const staticFiles = ['script.js', 'CNAME', '.nojekyll'];
+        for (const file of staticFiles) {
+          const src = path.resolve(__dirname, file);
+          if (fs.existsSync(src)) {
+            fs.copyFileSync(src, path.resolve(distDir, file));
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
-    ],
-    // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
-    // with HMR disabled cannot split React across mismatched .vite/deps hashes.
-    optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
-    },
-    resolve: {
-      dedupe: ['react', 'react-dom'],
-      alias: {
-        '@': path.resolve(__dirname, '.'),
+        }
+
+        const imagesSrc = path.resolve(__dirname, 'images');
+        const imagesDist = path.resolve(distDir, 'images');
+        if (fs.existsSync(imagesSrc)) {
+          fs.cpSync(imagesSrc, imagesDist, {recursive: true, force: true});
+        }
       },
     },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
-  };
+  ],
+  server: {
+    hmr: process.env.DISABLE_HMR !== 'true',
+    watch: process.env.DISABLE_HMR === 'true' ? null : {},
+  },
 });
