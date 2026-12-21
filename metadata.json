@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix VYBITE — Find Your Next Craving!",
+  "description": "Discover exciting food spots, explore hidden gems, and find your next craving that fits your taste and budget with Vybite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
